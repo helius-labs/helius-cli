@@ -71,7 +71,7 @@ export async function payUSDC(keypair: WalletKeypair): Promise<string> {
   const signedTransaction = await signTransactionMessageWithSigners(transactionMessage);
 
   // Construct the object expected by sendAndConfirm with lastValidBlockHeight
-  const transactionWithBlockHeight = {
+  const transactionWithBlockHeight: Parameters<typeof sendAndConfirm>[0] = {
     ...signedTransaction,
     lifetimeConstraint: {
       lastValidBlockHeight: latestBlockhash.lastValidBlockHeight,
@@ -79,7 +79,7 @@ export async function payUSDC(keypair: WalletKeypair): Promise<string> {
   };
 
   // Send and confirm
-  await sendAndConfirm(transactionWithBlockHeight as Parameters<typeof sendAndConfirm>[0], {
+  await sendAndConfirm(transactionWithBlockHeight, {
     commitment: "confirmed",
   });
 
